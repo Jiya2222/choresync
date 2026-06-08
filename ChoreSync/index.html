@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome to ChoreSync</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #2980b9, #6dd5fa);
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .welcome-container {
+      text-align: center;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 0.5em;
+      animation: slideInDown 1s ease-out;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-bottom: 2em;
+      opacity: 0.8;
+      animation: fadeIn 2s ease-in;
+    }
+
+    .start-btn {
+      padding: 12px 28px;
+      font-size: 1.1em;
+      font-weight: bold;
+      background: #ffca28;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .start-btn:hover {
+      background: #ffc107;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideInDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-container">
+    <h1 id="mainHeading">Welcome to ChoreSync</h1>
+    <p id="subText">Your personal assistant for managing tasks and chores smartly.</p>
+    <button class="start-btn" id="startBtn" onclick="goToLogin()">Get Started</button>
+  
+  </div>
+
+
+
+  <script>
+    const username = localStorage.getItem("taskUser");
+
+    if (username) {
+      document.getElementById("mainHeading").textContent = `Welcome back, ${username} 👋`;
+      document.getElementById("subText").textContent = "Redirecting to your dashboard...";
+      document.getElementById("startBtn").style.display = "none";
+
+      setTimeout(() => {
+        window.location.href = "app.html";
+      }, 2500); // 2.5 second delay before redirect
+    }
+
+    function goToLogin() {
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

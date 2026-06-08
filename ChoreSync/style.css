@@ -1,0 +1,113 @@
+/* Base styles */
+body {
+    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
+  }
+  
+  /* Task card styles */
+  .task-card {
+    border-left-width: 5px;
+    transition: transform 0.2s ease-in-out, box-shadow 0.3s ease;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  .task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .task-card.priority-high {
+    border-left-color: #dc3545;
+  }
+  
+  .task-card.priority-normal {
+    border-left-color: #ffc107;
+  }
+  
+  .task-card.priority-low {
+    border-left-color: #198754;
+  }
+  
+  .task-card.completed {
+    opacity: 0.7;
+  }
+  
+  .task-card.completed .task-title {
+    text-decoration: line-through;
+  }
+  
+  .priority-badge {
+    font-size: 0.8em;
+    padding: 0.25em 0.6em;
+    border-radius: 0.25rem;
+  }
+  
+  .priority-high {
+    background-color: #dc3545;
+    color: white;
+  }
+  
+  .priority-normal {
+    background-color: #ffc107;
+    color: black;
+  }
+  
+  .priority-low {
+    background-color: #198754;
+    color: white;
+  }
+  
+  /* Animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .task-actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .task-actions .btn {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+  }
+  
+  /* Toast animation */
+  .toast-container {
+    z-index: 1050;
+  }
+  
+  /* Welcome message animation */
+  @keyframes slide-in {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  #welcomeMsg {
+    animation: slide-in 0.5s ease-out;
+  }
+  
+  /* Deadline urgency styling */
+  .deadline-urgent {
+    color: #dc3545 !important;
+    font-weight: bold;
+  }
+  
+  .deadline-warning {
+    color: #ffc107 !important;
+    font-weight: bold;
+  }
+  
+  .deadline-normal {
+    color: #6c757d !important;
+  }
